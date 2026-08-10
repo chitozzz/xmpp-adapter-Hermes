@@ -1,0 +1,47 @@
+name: xmpp-platform
+label: XMPP
+kind: platform
+version: 1.0.0
+description: >
+  XMPP/Jabber gateway adapter for Hermes Agent.
+  Works with Snikket, Prosody, ejabberd, and any standards-compliant XMPP server.
+  Uses slixmpp (asyncio-native) for the XMPP protocol.
+author: Hermes Agent
+requires_env:
+  - name: XMPP_JID
+    description: "Bot JID (e.g. bot@your-domain.com)"
+    prompt: "XMPP JID"
+    password: false
+  - name: XMPP_PASSWORD
+    description: "Bot password"
+    prompt: "XMPP password"
+    password: true
+optional_env:
+  - name: XMPP_SERVER
+    description: "XMPP server host (optional, auto-discovered from JID)"
+    prompt: "XMPP server (optional)"
+    password: false
+  - name: XMPP_PORT
+    description: "XMPP server port (default: 5222)"
+    prompt: "XMPP port"
+    password: false
+  - name: XMPP_USE_TLS
+    description: "Use STARTTLS (1/true/yes to enable, default: true)"
+    prompt: "Use TLS? (true/false)"
+    password: false
+  - name: XMPP_ALLOWED_JIDS
+    description: "Comma-separated JIDs allowed to talk to the bot (empty = allow all)"
+    prompt: "Allowed JIDs (comma-separated)"
+    password: false
+  - name: XMPP_ALLOW_ALL_USERS
+    description: "Allow anyone to talk to the bot (dev only)"
+    prompt: "Allow all users? (true/false)"
+    password: false
+  - name: XMPP_HOME_CHANNEL
+    description: "MUC room or JID for cron/notification delivery (optional)"
+    prompt: "Home channel (optional)"
+    password: false
+  - name: XMPP_MUC_NICK
+    description: "Nick in MUC rooms (default: part before @ in JID)"
+    prompt: "MUC nick"
+    password: false
